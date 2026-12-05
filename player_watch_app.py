@@ -1,4 +1,4 @@
-"""MI Player Watch: phone-friendly Streamlit page.
+﻿"""MI Player Watch: phone-friendly Streamlit page.
 
 Run:  streamlit run player_watch_app.py
 Secrets (.streamlit/secrets.toml or Streamlit Cloud): EDAK = "...", APP_PASSWORD = "..." (optional)
@@ -46,7 +46,7 @@ def run(start, end, use_cb, live, confirm):
     return text, cands, lines
 
 
-if st.button('Get update', type='primary', use_container_width=True):
+if st.button('Get update', type='primary', width='stretch'):
     if start > end:
         st.error('"From" is after "To".')
     else:
@@ -63,10 +63,11 @@ if res:
     st.caption('Tap the copy icon at the top right of the box, then paste into WhatsApp.')
     st.code(text, language=None)
     st.link_button('Open in WhatsApp', 'https://wa.me/?text=' + urllib.parse.quote(text),
-                   use_container_width=True)
-    st.download_button('Download .txt', text, 'player_watch.txt', use_container_width=True)
+                   width='stretch')
+    st.download_button('Download .txt', text, 'player_watch.txt', width='stretch')
     if cands:
         with st.expander('Unconfirmed player IDs (not in the message)'):
             st.write('\n'.join(cands))
     with st.expander('Run log'):
         st.text('\n'.join(lines))
+
